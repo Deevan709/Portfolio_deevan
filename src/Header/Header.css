@@ -1,0 +1,197 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+}
+
+.pc-logo {
+    width: 100px;
+    height: 70px;
+    background: #222;
+    border: 4px solid #00eaff;
+    border-radius: 5px;
+    position: relative;
+  }
+  
+  .pc-logo::after {
+    content: "";
+    width: 50px;
+    height: 10px;
+    background: #00eaff;
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+  }
+  
+  
+
+header h1 {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.introducing-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #a200ff;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 0 rgba(162, 0, 255, 0.4);
+}
+
+/* Keep absolute for right alignment */
+
+.introducing-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Blue gradient overlay */
+.introducing-button::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* cover entire button */
+  background: linear-gradient(to top, rgba(0, 153, 255, 0.6), rgba(0, 153, 255, 0));
+  transform: translateY(100%);
+  transition: transform 1s ease-in-out;
+  z-index: 2;
+  border-radius: 50%;
+}
+
+.introducing-button:hover::after {
+  transform: translateY(0%);
+}
+
+/* Hover scale and glow */
+.introducing-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(162, 0, 255, 0.6);
+  border-color: #b300ff;
+}
+
+
+/* Tablet and smaller desktops */
+@media(max-width: 1300px) {
+    header {
+        padding: 1rem 2rem;
+    }
+
+    .introducing-button {
+        right: 1rem;
+    }
+}
+
+@media(max-width: 1024px) {
+    header {
+        padding: 1rem 1.5rem;
+        position: fixed;
+        order: 0;
+    }
+
+    .introducing-button {
+        right: 1rem;
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Tablet */
+@media(max-width: 768px) {
+    header {
+        padding: 0.8rem 1rem;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .introducing-button {
+        right: 1rem;
+        top: 0.8rem;
+        width: 50px;
+        height: 50px;
+        border-width: 2px;
+    }
+}
+
+/* Mobile */
+@media(max-width: 480px) {
+    header {
+        padding: 0.6rem 0.8rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .introducing-button {
+        right: 0.8rem;
+        top: 0.6rem;
+        width: 45px;
+        height: 45px;
+        border-width: 2px;
+    }
+}
+
+/* Small mobile devices */
+@media(max-width: 375px) {
+    header {
+        padding: 0.5rem 0.6rem;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    .introducing-button {
+        right: 0.6rem;
+        top: 0.5rem;
+        width: 40px;
+        height: 40px;
+        border-width: 2px;
+    }
+}
+
+/* Extra small devices */
+@media(max-width: 320px) {
+    header {
+        padding: 0.4rem 0.5rem;
+    }
+
+    header h1 {
+        font-size: 1.1rem;
+    }
+
+    .introducing-button {
+        right: 0.5rem;
+        top: 0.4rem;
+        width: 38px;
+        height: 38px;
+        border-width: 2px;
+    }
+}

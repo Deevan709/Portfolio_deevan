@@ -1,0 +1,105 @@
+.experience-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 120px 32px 64px 32px;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  width: 100%;
+}
+
+/* Center the last card if odd number */
+.experience-grid > *:nth-child(odd):last-child {
+  grid-column: 1 / -1;
+  max-width: 600px;
+  margin: 0 auto;
+  justify-self: center;
+}
+
+.experience-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.experience-empty-text {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .experience-container {
+    padding: 110px 24px 56px 24px;
+  }
+
+  .experience-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .experience-grid > *:nth-child(odd):last-child {
+    max-width: 550px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .experience-container {
+    padding: 100px 16px 48px 16px;
+  }
+
+  .experience-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  .experience-grid > *:nth-child(odd):last-child {
+    max-width: 100% !important;
+    grid-column: 1 / -1;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .experience-container {
+    padding: 40px 13px;
+  }
+
+  .experience-grid {
+    gap: 16px;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 375px) {
+  .experience-container {
+    padding: 32px 10px;
+  }
+
+  .experience-grid {
+    gap: 14px;
+  }
+}
+
+/* Very small devices */
+@media (max-width: 320px) {
+  .experience-container {
+    padding: 24px 8px;
+  }
+
+  .experience-grid {
+    gap: 12px;
+  }
+}
+

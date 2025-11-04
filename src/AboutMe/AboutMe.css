@@ -1,0 +1,366 @@
+.about-me-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 32px 64px 32px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.about-me-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.about-me-main {
+    width: 100%;
+}
+
+.about-me-text {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-me-heading {
+    font-size: 42px;
+    font-weight: 800;
+    margin: 0 0 32px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #a0c8ff 60%, #4da6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.about-me-description {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 24px 0;
+    text-align: left;
+}
+
+.about-me-description:last-child {
+    margin-bottom: 0;
+}
+
+.about-me-tech-stack {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.about-me-tech-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 24px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #a0c8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.about-me-tech-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.about-tech-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-width: 100px;
+}
+
+.about-tech-logo svg {
+    width: 48px;
+    height: 48px;
+    color: #4da6ff;
+    transition: all 0.3s ease;
+}
+
+.about-tech-logo span {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.about-tech-logo:hover {
+    transform: translateY(-8px);
+    background: rgba(77, 166, 255, 0.1);
+    border-color: rgba(77, 166, 255, 0.3);
+    box-shadow: 0 12px 24px rgba(77, 166, 255, 0.2);
+}
+
+.about-tech-logo:hover svg {
+    transform: scale(1.1);
+    color: #66b3ff;
+}
+
+.about-me-sections {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    width: 100%;
+}
+
+.about-me-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 32px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-me-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: #4da6ff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.about-me-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(77, 166, 255, 0.2) inset,
+        0 0 40px rgba(77, 166, 255, 0.1);
+    border-color: rgba(77, 166, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.about-me-card:hover::before {
+    opacity: 1;
+}
+
+.about-me-card-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.about-me-card:hover .about-me-card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.about-me-card-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    color: rgba(255, 255, 255, 0.98);
+    background: linear-gradient(135deg, #ffffff 0%, #a0c8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.about-me-card-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .about-me-container {
+        padding: 110px 24px 56px 24px;
+    }
+
+    .about-me-content {
+        gap: 40px;
+    }
+
+    .about-me-heading {
+        font-size: 36px;
+        margin-bottom: 28px;
+    }
+
+    .about-me-description {
+        font-size: 17px;
+    }
+
+    .about-me-tech-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .about-me-tech-logos {
+        gap: 16px;
+    }
+
+    .about-tech-logo {
+        padding: 16px;
+        min-width: 90px;
+    }
+
+    .about-tech-logo svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .about-me-sections {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .about-me-card {
+        padding: 32px 28px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .about-me-container {
+        padding: 100px 16px 48px 16px;
+    }
+
+    .about-me-content {
+        gap: 32px;
+    }
+
+    .about-me-heading {
+        font-size: 32px;
+        margin-bottom: 24px;
+    }
+
+    .about-me-description {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .about-me-tech-title {
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+
+    .about-me-tech-logos {
+        gap: 12px;
+    }
+
+    .about-tech-logo {
+        padding: 14px;
+        min-width: 80px;
+    }
+
+    .about-tech-logo svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .about-tech-logo span {
+        font-size: 12px;
+    }
+
+    .about-me-sections {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-me-card {
+        padding: 28px 24px;
+    }
+
+    .about-me-card-icon {
+        font-size: 40px;
+        margin-bottom: 16px;
+    }
+
+    .about-me-card-title {
+        font-size: 22px;
+    }
+
+    .about-me-card-description {
+        font-size: 15px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .about-me-container {
+        padding: 40px 13px;
+    }
+
+    .about-me-heading {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .about-me-description {
+        font-size: 15px;
+    }
+
+    .about-me-card {
+        padding: 24px 20px;
+    }
+
+    .about-me-card-icon {
+        font-size: 36px;
+        margin-bottom: 14px;
+    }
+
+    .about-me-card-title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .about-me-card-description {
+        font-size: 14px;
+    }
+}
+
+/* Extra small mobile */
+@media (max-width: 375px) {
+    .about-me-container {
+        padding: 32px 10px;
+    }
+
+    .about-me-heading {
+        font-size: 26px;
+    }
+
+    .about-me-description {
+        font-size: 14px;
+    }
+}
+
+/* Very small devices */
+@media (max-width: 320px) {
+    .about-me-container {
+        padding: 24px 8px;
+    }
+
+    .about-me-heading {
+        font-size: 24px;
+    }
+
+    .about-me-description {
+        font-size: 13px;
+    }
+}

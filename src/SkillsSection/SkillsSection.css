@@ -1,0 +1,158 @@
+.skills-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  position: relative;
+}
+
+.skills-title {
+  font-size: 60px !important;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 48px;
+  background: linear-gradient(135deg, #ffffff 0%, #4da6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.skills-title::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #4da6ff, transparent);
+  border-radius: 2px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  width: 100%;
+  padding: 16px 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .skills-container {
+    padding: 56px 24px;
+  }
+
+  .skills-title {
+    font-size: 80px !important;
+    margin-bottom: 40px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .skills-title::after {
+    width: 70px;
+    height: 3px;
+    bottom: -13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .skills-container {
+    padding: 48px 16px;
+  }
+
+  .skills-title {
+    font-size: 64px !important;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .skills-title::after {
+    width: 60px;
+    height: 3px;
+    bottom: -11px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 8px 0;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .skills-container {
+    padding: 40px 13px;
+  }
+
+  .skills-title {
+    font-size: 56px !important;
+    margin-bottom: 28px;
+  }
+
+  .skills-title::after {
+    width: 50px;
+    height: 2px;
+    bottom: -10px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 375px) {
+  .skills-container {
+    padding: 32px 10px;
+  }
+
+  .skills-title {
+    font-size: 48px !important;
+    margin-bottom: 24px;
+  }
+
+  .skills-title::after {
+    width: 40px;
+    height: 2px;
+    bottom: -8px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* Very small devices */
+@media (max-width: 320px) {
+  .skills-container {
+    padding: 24px 8px;
+  }
+
+  .skills-title {
+    font-size: 44px !important;
+    margin-bottom: 20px;
+  }
+
+  .skills-title::after {
+    width: 35px;
+    height: 2px;
+    bottom: -6px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+  }
+}

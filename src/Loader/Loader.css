@@ -1,0 +1,423 @@
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    60% 40% at 50% 20%, 
+    rgba(35, 33, 80, 0.85), 
+    rgba(0, 0, 0, 0.95)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+}
+
+/* Animated background particles */
+.loader-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6a00ff, #4da6ff);
+  box-shadow: 0 0 10px rgba(106, 0, 255, 0.6);
+  animation: float 15s infinite ease-in-out;
+}
+
+.particle-1 {
+  left: 10%;
+  top: 20%;
+  animation-delay: 0s;
+  animation-duration: 12s;
+}
+
+.particle-2 {
+  left: 80%;
+  top: 30%;
+  animation-delay: 2s;
+  animation-duration: 14s;
+}
+
+.particle-3 {
+  left: 30%;
+  top: 70%;
+  animation-delay: 4s;
+  animation-duration: 16s;
+}
+
+.particle-4 {
+  left: 70%;
+  top: 60%;
+  animation-delay: 1s;
+  animation-duration: 13s;
+}
+
+.particle-5 {
+  left: 50%;
+  top: 10%;
+  animation-delay: 3s;
+  animation-duration: 15s;
+}
+
+.particle-6 {
+  left: 20%;
+  top: 80%;
+  animation-delay: 5s;
+  animation-duration: 11s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(30px, -40px) scale(1.2);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-20px, 30px) scale(0.8);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(40px, 20px) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+/* Main loader content */
+.loader-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+/* Rotating ring spinner */
+.loader-ring-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-ring {
+  position: absolute;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: rotate 2s linear infinite;
+}
+
+.ring-1 {
+  width: 120px;
+  height: 120px;
+  border-top-color: #6a00ff;
+  border-right-color: rgba(106, 0, 255, 0.3);
+  animation-duration: 2s;
+}
+
+.ring-2 {
+  width: 90px;
+  height: 90px;
+  border-top-color: #4da6ff;
+  border-right-color: rgba(77, 166, 255, 0.3);
+  animation-duration: 1.5s;
+  animation-direction: reverse;
+}
+
+.ring-3 {
+  width: 60px;
+  height: 60px;
+  border-top-color: #00d4ff;
+  border-right-color: rgba(0, 212, 255, 0.3);
+  animation-duration: 1s;
+}
+
+.loader-center-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(106, 0, 255, 0.8), rgba(77, 166, 255, 0.4));
+  box-shadow: 0 0 20px rgba(106, 0, 255, 0.6), 0 0 40px rgba(77, 166, 255, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+/* Bouncing dots */
+.loader-spinner {
+  position: relative;
+  width: 100px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6a00ff, #4da6ff, #00d4ff);
+  box-shadow: 
+    0 0 15px rgba(106, 0, 255, 0.6),
+    0 0 30px rgba(77, 166, 255, 0.4),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+  animation: bounce 1.2s infinite ease-in-out;
+  position: relative;
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  animation: shine 1.2s infinite ease-in-out;
+}
+
+.dot-1 {
+  animation-delay: 0s;
+}
+
+.dot-2 {
+  animation-delay: 0.2s;
+}
+
+.dot-3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+  40% {
+    transform: translateY(-20px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes shine {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+/* Text with animated dots */
+.loader-text-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.loader-text {
+  color: #e8f0ff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #ffffff 0%, #a0c8ff 50%, #4da6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textGlow 2s ease-in-out infinite;
+  text-transform: uppercase;
+}
+
+.loader-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.loader-dot {
+  color: #4da6ff;
+  font-size: 20px;
+  font-weight: 700;
+  animation: dotBlink 1.4s infinite;
+}
+
+.loader-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loader-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes dotBlink {
+  0%, 80%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Progress bar */
+.loader-progress-container {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 16px;
+  position: relative;
+}
+
+.loader-progress-bar {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, #6a00ff, #4da6ff, #00d4ff, #6a00ff);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  animation: progress 2s ease-in-out infinite, progressMove 2s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(106, 0, 255, 0.6);
+}
+
+@keyframes progress {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes progressMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .loader-ring-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .ring-1 {
+    width: 100px;
+    height: 100px;
+  }
+
+  .ring-2 {
+    width: 75px;
+    height: 75px;
+  }
+
+  .ring-3 {
+    width: 50px;
+    height: 50px;
+  }
+
+  .loader-text {
+    font-size: 18px;
+    letter-spacing: 1.5px;
+  }
+
+  .loader-progress-container {
+    width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loader-ring-container {
+    width: 80px;
+    height: 80px;
+  }
+
+  .ring-1 {
+    width: 80px;
+    height: 80px;
+  }
+
+  .ring-2 {
+    width: 60px;
+    height: 60px;
+  }
+
+  .ring-3 {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .loader-text {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .loader-progress-container {
+    width: 150px;
+  }
+}

@@ -1,0 +1,80 @@
+.image-thumbnail {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.5;
+    z-index: -1;
+    max-width: 60%;
+    height: auto;
+}
+
+.layer-blur {
+    height: 0;
+    width: 30rem;
+    position: absolute;
+    top: 20%;
+    right: 0;
+    box-shadow: 0 0 700px 30px white;
+    rotate: -30deg;
+    z-index: -1;
+}
+
+/* Tablet */
+@media(max-width: 1024px) {
+    .image-thumbnail {
+        opacity: 0.3;
+        max-width: 50%;
+    }
+
+    .layer-blur {
+        width: 20rem;
+        top: 10%;
+    }
+}
+
+/* Mobile */
+@media(max-width: 768px) {
+    .image-thumbnail {
+        opacity: 0.2;
+        max-width: 40%;
+    }
+
+    .layer-blur {
+        width: 15rem;
+        top: 5%;
+    }
+}
+
+/* Small mobile */
+@media(max-width: 480px) {
+    .image-thumbnail {
+        opacity: 0.15;
+        max-width: 35%;
+    }
+
+    .layer-blur {
+        width: 12rem;
+        top: 3%;
+    }
+}
+
+/* Extra small */
+@media(max-width: 375px) {
+    .image-thumbnail {
+        max-width: 30%;
+    }
+
+    .layer-blur {
+        width: 10rem;
+    }
+}
+
+@media(max-width: 320px) {
+    .image-thumbnail {
+        max-width: 25%;
+    }
+
+    .layer-blur {
+        width: 8rem;
+    }
+}

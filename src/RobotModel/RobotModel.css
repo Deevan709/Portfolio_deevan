@@ -1,0 +1,87 @@
+.robot-model {
+    position: absolute;
+    top: 0;
+    right: -20%;
+    height: 120%;
+}
+
+/* Hide Spline watermark - Multiple approaches */
+.robot-model::part(watermark),
+.robot-model::part(badge),
+spline-viewer::part(watermark),
+spline-viewer::part(badge) {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Additional global styles to hide watermark */
+spline-viewer {
+    --spline-watermark-display: none !important;
+}
+
+/* Use global styles to target any potential watermark */
+*[class*="watermark"]:not(.no-hide),
+*[class*="badge"]:not(.no-hide),
+*[class*="spline-watermark"] {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Large Desktop */
+@media(max-width: 1300px) {
+    .robot-model {
+        scale: 0.8;
+        top: -20%;
+        right: 2%;
+    }
+}
+
+/* Tablet */
+@media(max-width: 1024px) {
+    .robot-model {
+        position: relative;
+        top: 0;
+        right: 0;
+        height: 50vh;
+        min-height: 400px;
+        width: 100%;
+        order: 1;
+        margin: 1rem 0;
+    }
+}
+
+/* Mobile */
+@media(max-width: 768px) {
+    .robot-model {
+        height: 40vh;
+        min-height: 300px;
+        margin: 0.5rem 0;
+    }
+}
+
+/* Small mobile */
+@media(max-width: 480px) {
+    .robot-model {
+        height: 35vh;
+        min-height: 250px;
+        margin: 0.3rem 0;
+    }
+}
+
+/* Extra small */
+@media(max-width: 375px) {
+    .robot-model {
+        height: 30vh;
+        min-height: 220px;
+    }
+}
+
+@media(max-width: 320px) {
+    .robot-model {
+        height: 28vh;
+        min-height: 200px;
+    }
+}

@@ -1,0 +1,179 @@
+.right-sidebar {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 280px;
+  height: 100vh;
+  background: #121212;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 60px 0 20px;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+  transition: right 0.4s ease-in-out;
+  z-index: 100;
+  overflow: hidden; /* prevent separators from overflowing */
+}
+
+/* Open state */
+.right-sidebar.open {
+  right: 0;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #9b4dff;
+}
+
+/* Header */
+.sidebar-header {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Menu styles */
+.sidebar-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.sidebar-menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+  font-size: 1.25rem;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative; /* for full-width hover */
+}
+
+/* Make the label itself take available space while keeping icons aligned */
+.sidebar-menu li span {
+  flex: 1;
+  letter-spacing: 0.3px;
+}
+
+/* Remove bottom separators */
+.sidebar-menu li::after { content: none; }
+
+/* Hover: only change the text color */
+.sidebar-menu li:hover { background: transparent; }
+.sidebar-menu li:hover span {
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sidebar-icon {
+  font-size: 1.3rem;
+  color: #b366ff;
+  transition: color 0.3s ease;
+}
+
+.sidebar-menu li:hover .sidebar-icon {
+  color: #9b4dff;
+}
+
+.menu-item .chevron {
+  margin-left: auto;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.sidebar-footer {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Contact Me button */
+.contact-button {
+  width: calc(100% - 40px);
+  margin-left: 20px;
+  padding: 12px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6a00ff, #007bff);
+  box-shadow: 0 4px 20px rgba(106, 0, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(106, 0, 255, 0.6);
+}
+
+.social-row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  width: 100%;
+  margin-left: 0;
+}
+
+.social {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #eaeaea;
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.social:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+.border-bottom {
+  width: 200%;
+  height: 1px;
+  background-color: #363636; /* light gray line */
+  margin: 8px 0;
+}
+
